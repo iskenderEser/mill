@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" as="image" href="/fast-ai-afis.svg">
     <title>Mill - Sağlık Ürünleri Sektörüne Özel Satış Eğitimleri ve Danışmanlık</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -121,6 +122,12 @@
 
         .nav-links a:hover::after {
             width: 100%;
+        }
+
+        .nav-links a.nav-fast-link {
+            font-weight: 700;
+            opacity: 1;
+            color: var(--primary-dark);
         }
 
         /* Hero Section */
@@ -774,6 +781,7 @@
 
         .modal-actions {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.75rem;
             margin-top: 2rem;
             padding-top: 2rem;
@@ -809,6 +817,18 @@
             width: 20px;
             height: 20px;
             fill: currentColor;
+        }
+
+        .modal-info-option--fast {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(107, 70, 193, 0.28);
+        }
+
+        .modal-info-option--fast:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            box-shadow: 0 6px 18px rgba(107, 70, 193, 0.38);
         }
 
         /* Footer */
@@ -1096,6 +1116,137 @@
                 font-size: 1.8rem;
             }
         }
+
+        /* FAST-AI Açılış Afiş Pop-up (Masaüstü · Tablet · Mobil Optimize) */
+        .fast-poster-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: fastPosterFadeIn 0.28s ease-out;
+            cursor: pointer;
+        }
+
+        .fast-poster-backdrop.is-hidden {
+            display: none !important;
+        }
+
+        @keyframes fastPosterFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fastPosterPopIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .fast-poster-frame {
+            position: relative;
+            width: min(490px, 88vw, calc(86vh * 0.8262));
+            width: min(490px, 88vw, calc(86dvh * 0.8262));
+            border-radius: 22px;
+            box-shadow:
+                0 28px 68px rgba(8, 25, 56, 0.38),
+                0 0 0 1px rgba(255, 255, 255, 0.45);
+            animation: fastPosterPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: default;
+        }
+
+        .fast-poster-link {
+            display: block;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #f4ede7;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .fast-poster-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .fast-poster-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .fast-poster-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            background: rgba(8, 33, 77, 0.82);
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(8, 25, 56, 0.25);
+            transition: transform 0.16s ease, background 0.16s ease;
+        }
+
+        .fast-poster-close:hover {
+            background: rgba(8, 33, 77, 0.96);
+            transform: scale(1.07);
+        }
+
+        @media (max-width: 1024px) {
+            .fast-poster-frame {
+                width: min(450px, 86vw, calc(84vh * 0.8262));
+                width: min(450px, 86vw, calc(84dvh * 0.8262));
+                border-radius: 20px;
+            }
+            .fast-poster-link {
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .fast-poster-frame {
+                width: min(365px, 90vw, calc(82vh * 0.8262));
+                width: min(365px, 90vw, calc(82dvh * 0.8262));
+                border-radius: 18px;
+            }
+            .fast-poster-link {
+                border-radius: 18px;
+            }
+            .fast-poster-close {
+                top: 10px;
+                right: 10px;
+                width: 34px;
+                height: 34px;
+                font-size: 19px;
+            }
+            .modal-content {
+                margin: 8% 4%;
+                padding: 2rem 1.5rem;
+            }
+            .modal-info-option {
+                min-width: 120px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1111,6 +1262,7 @@
             <li><a href="#trainings">Eğitimler</a></li>
             <li><a href="#consulting">Danışmanlık</a></li>
             <li><a href="#contact">İletişim</a></li>
+            <li><a href="/fast" class="nav-fast-link">FAST-AI</a></li>
         </ul>
     </nav>
 
@@ -1336,6 +1488,16 @@
         <p>&copy; 2026 Mill Danışmanlık. Tüm hakları saklıdır.</p>
     </footer>
 
+    <!-- FAST-AI Açılış Afiş Pop-up -->
+    <div id="fastPosterPopup" class="fast-poster-backdrop" role="dialog" aria-modal="true" aria-label="FAST-AI Tanıtım Afişi" onclick="if (event.target === this) closeFastPoster()">
+        <div class="fast-poster-frame">
+            <button type="button" class="fast-poster-close" onclick="closeFastPoster()" aria-label="Afişi kapat">&times;</button>
+            <a href="/fast" class="fast-poster-link" aria-label="FAST-AI sayfasını aç">
+                <img src="/fast-ai-afis.svg" alt="FAST-AI — İnsanın yetkinliği, teknolojinin gücüyle buluşuyor" class="fast-poster-img">
+            </a>
+        </div>
+    </div>
+
     <!-- Training Modals -->
     <div id="modal" class="modal">
         <div class="modal-content">
@@ -1481,6 +1643,12 @@
                         </svg>
                         Ara
                     </a>
+                    ${trainingId === 'fast' ? `
+                    <a href="/fast" class="modal-info-option modal-info-option--fast">
+                        <span>FAST-AI</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    ` : ''}
                 </div>
             `;
             
@@ -1490,6 +1658,20 @@
         function closeModal() {
             document.getElementById('modal').style.display = 'none';
         }
+
+        function closeFastPoster() {
+            const poster = document.getElementById('fastPosterPopup');
+            if (poster) {
+                poster.classList.add('is-hidden');
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeFastPoster();
+                closeModal();
+            }
+        });
 
         window.onclick = function(event) {
             const modal = document.getElementById('modal');
