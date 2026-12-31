@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/fast",
+      "destination": "https://fast-ai-eta.vercel.app/fast"
+    },
+    {
+      "source": "/fast/:path*",
+      "destination": "https://fast-ai-eta.vercel.app/fast/:path*"
+    }
+  ]
+}
