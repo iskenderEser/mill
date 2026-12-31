@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="preload" as="image" href="/fast-ai-afis.svg">
+    <link rel="preload" as="image" href="/fast_ai_logo.svg">
+    <link rel="preload" as="image" href="/fast_fingerprint_watermark.svg">
     <title>Mill - Sağlık Ürünleri Sektörüne Özel Satış Eğitimleri ve Danışmanlık</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -1117,7 +1118,7 @@
             }
         }
 
-        /* FAST-AI Açılış Afiş Pop-up (Masaüstü · Tablet · Mobil Optimize) */
+        /* FAST-AI Açılış Afiş Pop-up (Login Ekranı Tasarım Dili · Masaüstü · Tablet · Mobil) */
         .fast-poster-backdrop {
             position: fixed;
             inset: 0;
@@ -1126,7 +1127,7 @@
             align-items: center;
             justify-content: center;
             padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-            background: rgba(15, 23, 42, 0.62);
+            background: rgba(12, 24, 52, 0.56);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             animation: fastPosterFadeIn 0.28s ease-out;
@@ -1155,89 +1156,276 @@
 
         .fast-poster-frame {
             position: relative;
-            width: min(490px, 88vw, calc(86vh * 0.8262));
-            width: min(490px, 88vw, calc(86dvh * 0.8262));
-            border-radius: 22px;
+            width: min(468px, 92vw);
+            max-height: 88dvh;
+            border-radius: 26px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 22% 24%, rgba(227, 28, 26, 0.055), transparent 46%),
+                radial-gradient(circle at 78% 70%, rgba(6, 65, 150, 0.068), transparent 50%),
+                linear-gradient(180deg, #f7f5f2 0%, #f2f6fc 100%);
             box-shadow:
-                0 28px 68px rgba(8, 25, 56, 0.38),
-                0 0 0 1px rgba(255, 255, 255, 0.45);
+                0 30px 72px rgba(8, 25, 56, 0.36),
+                0 0 0 1px rgba(255, 255, 255, 0.82);
             animation: fastPosterPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: default;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
+        }
+
+        .fast-poster-frame::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 3;
+            background: linear-gradient(90deg, #d10908 0%, #6d2c60 48%, #003cbb 100%);
+        }
+
+        .fast-poster-watermark {
+            position: absolute;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%, -50%);
+            width: 86%;
+            max-width: 400px;
+            height: auto;
+            opacity: 0.105;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
         }
 
         .fast-poster-link {
-            display: block;
-            border-radius: 22px;
-            overflow: hidden;
-            background: #f4ede7;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 36px 28px 26px;
             text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: #0f1b2d;
         }
 
-        .fast-poster-link:hover {
-            transform: translateY(-2px);
-        }
-
-        .fast-poster-img {
-            display: block;
+        .fast-poster-glass {
             width: 100%;
-            height: auto;
-            user-select: none;
-            -webkit-user-drag: none;
+            background: rgba(255, 255, 255, 0.46);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            outline: 1px solid rgba(196, 208, 224, 0.62);
+            border-radius: 20px;
+            padding: 28px 24px 24px;
+            box-shadow:
+                0 18px 42px -18px rgba(12, 28, 64, 0.14),
+                0 2px 8px rgba(12, 28, 64, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .fast-poster-link:hover .fast-poster-glass {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.56);
+        }
+
+        .fast-poster-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: #ebf1ff;
+            color: #003cbb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .fast-poster-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d10908;
+        }
+
+        .fast-poster-logo {
+            height: 38px;
+            width: auto;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .fast-poster-expansion {
+            font-size: 12.2px;
+            font-weight: 600;
+            font-style: italic;
+            color: #b40813;
+            letter-spacing: 0.01em;
+            margin-bottom: 18px;
+        }
+
+        .fast-poster-headline {
+            margin: 0 0 10px;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+            font-size: 23px;
+            font-weight: 380;
+            line-height: 1.24;
+            letter-spacing: -0.024em;
+            color: #08214d;
+        }
+
+        .fast-poster-headline strong {
+            font-weight: 720;
+            color: #003cbb;
+        }
+
+        .fast-poster-sub {
+            margin: 0 0 18px;
+            font-size: 13.8px;
+            font-weight: 520;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .fast-poster-scopes {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .fast-poster-scope {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(198, 210, 226, 0.85);
+            font-size: 11.6px;
+            font-weight: 620;
+            color: #0a214d;
+        }
+
+        .fast-poster-scope i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0b5fff;
+            display: inline-block;
+        }
+
+        .fast-poster-cta {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 11px;
+            background: #003cbb;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 660;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px -8px rgba(0, 60, 187, 0.48);
+            transition: background 0.15s ease;
+        }
+
+        .fast-poster-link:hover .fast-poster-cta {
+            background: #002e94;
+        }
+
+        .fast-poster-motto {
+            margin: 16px 0 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #0a214d;
+        }
+
+        .fast-poster-motto::before,
+        .fast-poster-motto::after {
+            content: "";
+            width: 22px;
+            height: 1.5px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, rgba(209, 9, 8, 0.45), rgba(8, 33, 77, 0.45));
         }
 
         .fast-poster-close {
             position: absolute;
             top: 12px;
             right: 12px;
-            z-index: 2;
-            width: 36px;
-            height: 36px;
+            z-index: 4;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            background: rgba(8, 33, 77, 0.82);
-            color: #ffffff;
+            border: 1px solid rgba(196, 208, 224, 0.85);
+            background: rgba(255, 255, 255, 0.82);
+            color: #0a214d;
             font-size: 20px;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(8, 25, 56, 0.25);
+            box-shadow: 0 4px 12px rgba(12, 28, 64, 0.10);
             transition: transform 0.16s ease, background 0.16s ease;
         }
 
         .fast-poster-close:hover {
-            background: rgba(8, 33, 77, 0.96);
+            background: #ffffff;
             transform: scale(1.07);
-        }
-
-        @media (max-width: 1024px) {
-            .fast-poster-frame {
-                width: min(450px, 86vw, calc(84vh * 0.8262));
-                width: min(450px, 86vw, calc(84dvh * 0.8262));
-                border-radius: 20px;
-            }
-            .fast-poster-link {
-                border-radius: 20px;
-            }
         }
 
         @media (max-width: 640px) {
             .fast-poster-frame {
-                width: min(365px, 90vw, calc(82vh * 0.8262));
-                width: min(365px, 90vw, calc(82dvh * 0.8262));
-                border-radius: 18px;
+                width: min(390px, 93vw);
+                border-radius: 22px;
+            }
+            .fast-poster-watermark {
+                width: 96%;
+                opacity: 0.115;
             }
             .fast-poster-link {
+                padding: 30px 18px 20px;
+            }
+            .fast-poster-glass {
+                padding: 22px 18px 20px;
                 border-radius: 18px;
+            }
+            .fast-poster-logo {
+                height: 32px;
+            }
+            .fast-poster-headline {
+                font-size: 20px;
+            }
+            .fast-poster-sub {
+                font-size: 13px;
+                margin-bottom: 15px;
+            }
+            .fast-poster-motto {
+                margin-top: 13px;
+                font-size: 12.2px;
             }
             .fast-poster-close {
                 top: 10px;
                 right: 10px;
-                width: 34px;
-                height: 34px;
-                font-size: 19px;
+                width: 32px;
+                height: 32px;
+                font-size: 18px;
             }
             .modal-content {
                 margin: 8% 4%;
@@ -1492,8 +1680,28 @@
     <div id="fastPosterPopup" class="fast-poster-backdrop" role="dialog" aria-modal="true" aria-label="FAST-AI Tanıtım Afişi" onclick="if (event.target === this) closeFastPoster()">
         <div class="fast-poster-frame">
             <button type="button" class="fast-poster-close" onclick="closeFastPoster()" aria-label="Afişi kapat">&times;</button>
+            <img src="/fast_fingerprint_watermark.svg" alt="" aria-hidden="true" class="fast-poster-watermark">
             <a href="/fast" class="fast-poster-link" aria-label="FAST-AI sayfasını aç">
-                <img src="/fast-ai-afis.svg" alt="FAST-AI — İnsanın yetkinliği, teknolojinin gücüyle buluşuyor" class="fast-poster-img">
+                <div class="fast-poster-glass">
+                    <span class="fast-poster-pill">
+                        <span class="fast-poster-pill-dot" aria-hidden="true"></span>
+                        <span>Yeni Nesil Tanıtım Asistanı</span>
+                    </span>
+                    <img src="/fast_ai_logo.svg" alt="FAST-AI" class="fast-poster-logo">
+                    <span class="fast-poster-expansion">Focused and Adaptive Selling Technique</span>
+                    <h3 class="fast-poster-headline">İnsanın yetkinliği,<br><strong>teknolojinin gücüyle</strong> buluşuyor.</h3>
+                    <p class="fast-poster-sub">Tıbbi Tanıtım Temsilcilerinin iletişim uyumunu ve stile özel C·P·R söylemini destekler.</p>
+                    <div class="fast-poster-scopes">
+                        <span class="fast-poster-scope"><i aria-hidden="true"></i>Beşeri İlaçlar</span>
+                        <span class="fast-poster-scope"><i aria-hidden="true"></i>TEG</span>
+                        <span class="fast-poster-scope"><i aria-hidden="true"></i>Tıbbi Cihazlar</span>
+                    </div>
+                    <span class="fast-poster-cta">
+                        <span>FAST-AI’ı Keşfet</span>
+                        <span aria-hidden="true">→</span>
+                    </span>
+                </div>
+                <p class="fast-poster-motto">Yeteneğinizi, teknolojiyle birleştirin</p>
             </a>
         </div>
     </div>
